@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZAPMARKET — WhatsApp Checkout</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00ff99">
+  <link rel="icon" type="image/png" href="logos/icon-192.png">
+  <!-- Local fonts -->
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>ZAPMARKET</h1>
+    <p>Site sans connexion — ajoutez des articles au panier puis envoyez la commande sur WhatsApp.</p>
+  </header>
+  <main>
+    <section id="products">
+      <h2>Produits</h2>
+      <div id="products-list" class="grid"></div>
+    </section>
+
+    <!-- Floating cart button -->
+    <button id="floating-cart-btn" class="floating-cart" aria-label="Panier">🛒<span id="floating-count" class="badge">0</span></button>
+
+    <!-- Modal pour le panier -->
+    <div id="cart-modal" class="modal" style="display:none">
+      <div class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0">Panier</h2>
+          <button id="cart-close" class="btn">Fermer</button>
+        </div>
+        <div id="cart-items" style="margin-top:12px"></div>
+
+        <!-- Numéro WhatsApp en évidence -->
+        <div class="whatsapp-number-display">
+          <div class="label">Contact WhatsApp</div>
+          <div class="number">
+            <a class="whatsapp-link" href="https://wa.me/2250503381805" target="_blank" rel="noopener noreferrer">💬 +225 05 03 38 1805</a>
+          </div>
+        </div>
+
+        <!-- QR upload / preview -->
+        <div id="qr-area" style="margin-top:12px">
+          <input id="qr-input" type="file" accept="image/*" style="display:none">
+          <button id="qr-upload-btn" class="btn">Ajouter/Changer QR WhatsApp</button>
+          <button id="qr-open-btn" class="btn" style="display:none">Ouvrir QR</button>
+          <div id="qr-preview" style="margin-top:8px;display:none">
+            <img id="qr-img" alt="QR WhatsApp" style="width:100%;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.08)">
+          </div>
+        </div>
+
+        <div class="cart-footer" style="margin-top:12px">
+          <div id="cart-total">Total: 0 €</div>
+          <button id="pay-btn" class="btn">Payer (simulé)</button>
+          <button id="whatsapp-btn" class="btn primary">Envoyer sur WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <small>Remplacez le numéro WhatsApp dans `app.js` si vous voulez envoyer vers un numéro précis.</small>
+  </footer>
+
+  <!-- Bouton WhatsApp flottant (en bas, accessible depuis toutes les pages) -->
+  <a id="whatsapp-fixed" class="whatsapp-fixed" href="#" aria-label="Contact WhatsApp"></a>
+
+  <script src="app.js"></script>
+  <script>
+    // Enregistrement du Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(() => console.log('Service Worker enregistré'))
+        .catch(err => console.error('Erreur Service Worker:', err));
+    }
+  </script>
+</body>
+</html>
